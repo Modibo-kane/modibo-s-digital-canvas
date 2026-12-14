@@ -104,24 +104,15 @@ export const projets = [
     link: "https://wakanect.com",
   },
   {
-    titre: "api-pdf",
+    titre: "Sɛbɛn (ex api-pdf)",
     periode: "2026 — en cours",
-    description: "API REST de génération de documents PDF à la demande (factures, reçus, CV), avec un dashboard web complet. Architecture à deux moteurs : DomPDF pour les documents rapides, microservice Node.js/Puppeteer séparé pour un rendu fiable des CV. Authentification double (Sanctum pour l'API, sessions pour le site). Déployé sur Render, Vercel et Neon (PostgreSQL).",
-    blurb: "API REST de génération de documents PDF à la demande (factures, reçus, CV), avec dashboard web. Architecture à deux moteurs : DomPDF pour les documents rapides, microservice Node.js/Puppeteer pour un rendu fiable des CV.",
-    tags: ["Laravel", "Node.js/Puppeteer", "PostgreSQL"],
+    description: "Service de génération de factures, reçus et CV en PDF, depuis un formulaire ou une API REST publique. Front-end React/Vite sur Cloudflare Workers, API Laravel (Sanctum) sur Render, PostgreSQL (Neon). Deux moteurs de rendu : DomPDF pour les documents rapides, microservice Node.js/Puppeteer pour les CV. CV lisibles par les ATS et CV publics pour portfolio.",
+    blurb: "Factures, reçus et CV en PDF, depuis un formulaire ou une API. Front React sur Cloudflare Workers, API Laravel, microservice Node.js/Puppeteer pour le rendu des CV.",
+    tags: ["Laravel", "React", "Node.js/Puppeteer"],
     accent: "border-secondary",
-    link: "https://api-pdf-5p10.onrender.com",
-  },
-  {
-    titre: "Réalisation d'une mini-bibliothèque",
-    periode: "2025",
-    description: "Projet de fin de module (Telly Tech) : front-end HTML/CSS/TailwindCSS/JavaScript, initiation à Render et PostgreSQL.",
-    blurb: "Application web complète avec HTML, CSS/TailwindCSS, JavaScript, PHP, PostgreSQL. Déployée sur Render.",
-    tags: ["PHP", "PostgreSQL", "TailwindCSS", "Render"],
-    accent: "border-accent",
-    link: "https://bibliotheque-by-mvkane.onrender.com",
+    link: "https://api-pdf.modibokanebis.workers.dev",
   },
 ];
 
 
-export const siteProjects = [projets[0], experiences[0], projets[1], projets[2]];
+export const siteProjects = [projets[0], experiences[0], projets[1]];
