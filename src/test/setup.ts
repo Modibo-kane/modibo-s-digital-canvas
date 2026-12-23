@@ -13,3 +13,15 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+// jsdom ne fournit pas ces API du navigateur, utilisées par les animations au scroll.
+class NoopObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+Object.assign(window, { IntersectionObserver: NoopObserver, ResizeObserver: NoopObserver });
+window.scrollTo = () => {};
