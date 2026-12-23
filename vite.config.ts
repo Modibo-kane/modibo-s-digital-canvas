@@ -15,10 +15,14 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   build: {
+    // Mêmes navigateurs que sous Vite 5 (vieux iPhone et Android inclus) : Vite 8 vise par défaut
+    // des navigateurs plus récents.
+    target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
+    cssTarget: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
     rollupOptions: {
       output: {
         // React et Framer Motion changent rarement : dans leurs propres fichiers, ils restent
