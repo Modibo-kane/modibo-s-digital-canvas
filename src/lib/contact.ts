@@ -3,7 +3,7 @@ export const LIMITS = { name: 100, email: 254, message: 1500 } as const;
 
 export type ContactMessage = { name: string; email: string; message: string };
 
-const clean = (v: string, max: number) => v.replace(/\s+$/g, "").trim().slice(0, max);
+const clean = (v: string, max: number) => v.trim().slice(0, max);
 
 /**
  * Construit le lien mailto qui ouvre la messagerie du visiteur avec le message prêt à partir.

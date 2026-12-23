@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Empreinte locale du CV public (scripts/sync-cv.mjs)
+.seben/
