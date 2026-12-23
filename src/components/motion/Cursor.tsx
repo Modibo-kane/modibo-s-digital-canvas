@@ -34,11 +34,16 @@ const Cursor = () => {
     const root = document.documentElement;
     root.classList.add("has-custom-cursor");
 
+    // La position passe par des motion values (aucun rendu React) ; l'état n'est mis à jour
+    // que lorsqu'on entre ou sort d'un élément cliquable, pas à chaque pixel parcouru.
+    let lastTarget: HTMLElement | null | undefined;
     const move = (e: PointerEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
       setHidden(false);
-      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>("a, button, [data-cursor], input, textarea, label");
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>("a, button, [data-cursor], input, textarea, label") ?? null;
+      if (target === lastTarget) return;
+      lastTarget = target;
       setHover(Boolean(target));
       setLabel(target?.dataset.cursor ?? null);
     };

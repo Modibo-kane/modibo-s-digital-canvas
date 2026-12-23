@@ -18,4 +18,16 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // React et Framer Motion changent rarement : dans leurs propres fichiers, ils restent
+        // en cache chez le visiteur quand seul le contenu du portfolio est mis à jour.
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react";
+          if (/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return "motion";
+        },
+      },
+    },
+  },
 }));

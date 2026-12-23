@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from "react";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -30,9 +31,12 @@ const VelocityMarquee = ({ children, baseVelocity = 2, className }: Props) => {
   const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 5], { clamp: false });
   const x = useTransform(baseX, (v) => `${wrap(-25, -50, v)}%`);
   const direction = useRef(1);
+  const container = useRef<HTMLDivElement>(null);
+  // Hors de l'écran, le bandeau est invisible : inutile de le recalculer à chaque image.
+  const visible = useInView(container, { margin: "200px 0px" });
 
   useAnimationFrame((_, delta) => {
-    if (reduce) return;
+    if (reduce || !visible) return;
     let moveBy = direction.current * baseVelocity * (delta / 1000);
     const f = velocityFactor.get();
     if (f < 0) direction.current = -1;
@@ -42,7 +46,7 @@ const VelocityMarquee = ({ children, baseVelocity = 2, className }: Props) => {
   });
 
   return (
-    <div className={`overflow-hidden whitespace-nowrap ${className ?? ""}`}>
+    <div ref={container} className={`overflow-hidden whitespace-nowrap ${className ?? ""}`}>
       <motion.div className="flex w-max flex-nowrap" style={{ x }}>
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="flex shrink-0" aria-hidden={i > 0}>

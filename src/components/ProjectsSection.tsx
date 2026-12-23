@@ -2,9 +2,10 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import { siteProjects, contact } from "@/data/profile";
-import wakanectImg from "@/assets/projects/wakanect.png";
-import sitePortfolioImg from "@/assets/projects/ripolldarci.png";
-import apiPdfImg from "@/assets/projects/apipdf.png";
+// Captures en WebP (1200 px de large, assez pour un écran Retina) : ~10 fois plus légères que les PNG d'origine.
+import wakanectImg from "@/assets/projects/wakanect.webp";
+import sitePortfolioImg from "@/assets/projects/ripolldarci.webp";
+import apiPdfImg from "@/assets/projects/apipdf.webp";
 import SectionHeading from "@/components/SectionHeading";
 import TiltCard from "@/components/motion/TiltCard";
 import Reveal from "@/components/motion/Reveal";
@@ -30,7 +31,10 @@ const ProjectCard = ({ p, i }: { p: Project; i: number }) => {
           <img
             src={images[i] ?? `https://image.thum.io/get/width/800/crop/900/${p.link}`}
             alt={`Aperçu du site ${p.titre}`}
+            width={1200}
+            height={614}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
