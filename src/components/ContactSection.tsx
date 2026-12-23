@@ -8,6 +8,7 @@ import Magnetic from "@/components/motion/Magnetic";
 import { FillLayer, RollLabel } from "@/components/motion/PillLink";
 import { pillBase, pillVariants } from "@/lib/pill";
 import { EASE_OUT } from "@/lib/motion";
+import { LIMITS, buildMailto } from "@/lib/contact";
 
 type Channel = { icon: LucideIcon; label: string; value: string; href?: string; external?: boolean };
 
@@ -20,16 +21,27 @@ const channels: Channel[] = [
 ];
 
 /** Champ avec label flottant : le label monte quand le champ est rempli ou actif. */
-const Field = ({ id, label, type = "text", textarea = false }: { id: string; label: string; type?: string; textarea?: boolean }) => {
+type FieldProps = { id: keyof typeof LIMITS; label: string; type?: string; textarea?: boolean };
+
+const Field = ({ id, label, type = "text", textarea = false }: FieldProps) => {
   const cls =
     "peer w-full border-0 border-b border-border bg-transparent px-0 pb-3 pt-7 text-base text-foreground " +
     "placeholder-transparent transition-colors focus:border-secondary focus:outline-none focus:ring-0";
   return (
     <div className="relative">
       {textarea ? (
-        <textarea id={id} name={id} rows={4} required placeholder={label} className={`${cls} resize-none`} />
+        <textarea id={id} name={id} rows={4} required maxLength={LIMITS[id]} placeholder={label} className={`${cls} resize-none`} />
       ) : (
-        <input id={id} name={id} type={type} required placeholder={label} className={cls} />
+        <input
+          id={id}
+          name={id}
+          type={type}
+          required
+          maxLength={LIMITS[id]}
+          autoComplete={id === "email" ? "email" : id === "name" ? "name" : undefined}
+          placeholder={label}
+          className={cls}
+        />
       )}
       <label
         htmlFor={id}
@@ -65,15 +77,26 @@ const Success = () => (
         />
       </svg>
     </motion.span>
-    <p className="font-heading text-2xl font-semibold text-violet-dark">Merci ! Votre message a bien été envoyé.</p>
+    <p className="font-heading text-2xl font-semibold text-violet-dark">Merci ! Votre message est prêt dans votre messagerie.</p>
+    <p className="max-w-sm text-sm text-violet-dark opacity-80">
+      Il ne reste qu'à l'envoyer. Rien ne s'est ouvert ? Écrivez-moi à{" "}
+      <a href={`mailto:${contact.email}`} className="font-semibold underline underline-offset-4">
+        {contact.email}
+      </a>
+    </p>
   </motion.div>
 );
 
 const ContactSection = () => {
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  // Le site n'a pas de serveur d'envoi : le message s'ouvre dans la messagerie du visiteur,
+  // déjà rempli. Avant, le formulaire affichait « envoyé » sans rien envoyer.
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const field = (k: string) => String(data.get(k) ?? "");
+    window.location.href = buildMailto(contact.email, { name: field("name"), email: field("email"), message: field("message") });
     setSent(true);
   };
 
